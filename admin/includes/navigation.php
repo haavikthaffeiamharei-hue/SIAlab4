@@ -1,3 +1,7 @@
+
+
+
+
 <!-- Navigation -->
 <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
     <!-- Brand and toggle get grouped for better mobile display -->
@@ -127,6 +131,23 @@
                     </li>
                 </ul>
             </li>
+
+  <li>
+                <a href="javascript:;" data-toggle="collapse" data-target="#products-dropdown">
+                    <i class="fa fa-fw fa-arrows-v"></i> Products <i class="fa fa-fw fa-caret-down"></i>
+                </a>
+                <ul id="products-dropdown" class="collapse">
+                    <li>
+                        <a href="products.php?source=add_product">Add Product</a>
+                    </li>
+                    <li>
+                        <a href="products.php">View Products</a>
+                    </li>
+                </ul>
+            </li>
+
+
+
         </ul>
     </div>
     <!-- /.navbar-collapse -->

@@ -16,7 +16,7 @@ if (isset($_GET["delete"])) {
     }
 }
 
-// Change product to Active.
+/* Change product to Active.
 if (isset($_GET["change_to_active"])) {
     $product_id = $_GET['change_to_active'];
     $product = new Product($connection);
@@ -39,8 +39,8 @@ if (isset($_GET["change_to_inactive"])) {
         die("Query Failed: " . mysqli_error($connection));
     }
 }
-
-?>
+*/
+?> 
 
 <table class="table table-bordered table-hover">
     <thead>
@@ -78,8 +78,7 @@ if (isset($_GET["change_to_inactive"])) {
                     <td>$status</td>
                     <td>$created_at</td>
                     <td>
-                        <a href='products.php?change_to_active=$product_id'>Active</a> | 
-                        <a href='products.php?change_to_inactive=$product_id'>Inactive</a> | 
+                     
                         <a href='products.php?source=edit_product&product_id=$product_id'>Edit</a> | 
                         <a onClick=\"javascript: return confirm('Are you sure you want to delete'); \" href='products.php?delete=$product_id'>Delete</a>
                     </td>

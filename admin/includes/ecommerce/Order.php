@@ -56,16 +56,18 @@ class Order {
     /**
      * Create new order
      */
-    public function create($user_id, $total_amount, $status = 'pending') {
+    public function create($user_id, $total_amount, $status = 'pending', $customer_name = null, $customer_email = null, $customer_phone = null) {
         if (!$this->validateData($user_id, $total_amount)) {
             return false;
         }
 
-        $stmt = $this->connection->prepare("INSERT INTO orders (user_id, total_amount, status) VALUES (?, ?, ?)");
-        $stmt->bind_param("ids", $user_id, $total_amount, $status);
+        $stmt = $this->connection->prepare("INSERT INTO orders (user_id, total_amount, status, customer_name, customer_email, customer_phone) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->bind_param("isssss", $user_id, $total_amount, $status, $customer_name, $customer_email, $customer_phone);
         if ($stmt->execute()) {
             $this->order_id = mysqli_insert_id($this->connection);
+            return $this->order_id;
         }
+        return false;
     }
 
     /**
@@ -120,7 +122,7 @@ class Order {
      * Validate order data
      */
     private function validateData($user_id, $total_amount) {
-        if (!is_numeric($user_id) || $user_id <= 0) {
+        if ($user_id !== null && (!is_numeric($user_id) || $user_id < 0)) {
             return false;
         }
         if (!is_numeric($total_amount) || $total_amount < 0) {

@@ -1,6 +1,10 @@
 <?php
-session_start();
+// Start session only if not already started
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 ?>
+
 <!-- Navigation -->
 <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
     <div class="container">
@@ -29,6 +33,28 @@ session_start();
                 ?>
                 <li><a href='admin'>Admin</a></li>
                 <li><a href='registration.php'>Registration</a></li>
+                <li>
+    <a href="shop.php">
+        <i class="fa fa-shopping-bag"></i> Products
+    </a>
+</li>
+                
+                <li>
+    <a href="cart.php">
+        <i class="fa fa-shopping-cart"></i> Cart
+        <?php
+        // Check if the cart session exists and count items
+        if (isset($_SESSION['cart'])) {
+            $cart_count = count($_SESSION['cart']);
+            echo " <span class='badge'>$cart_count</span>";
+        }
+        ?>
+    </a>
+</li>
+
+
+
+
                 <?php
 
                 if (isset($_SESSION['role'])) {
